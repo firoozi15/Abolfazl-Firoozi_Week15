@@ -1,0 +1,52 @@
+.container {
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.clearDay {
+  background: linear-gradient(180deg, #fff6b0 0%, #ffd99c 50%, #f39a8d 100%);
+  color: #f28c5c;
+  fill: #f28c5c;
+}
+
+.clearNight {
+  background: linear-gradient(180deg, #30345f 0%, #4b4775 50%, #8a6790 100%);
+  color: #c9b7ff;
+  fill: #c9b7ff;
+}
+
+.cloudy {
+  background: linear-gradient(180deg, #e3edf1 0%, #c4d4db 50%, #7fa3b0 100%);
+  color: #6f8d9b;
+  fill: #6f8d9b;
+}
+
+.rainy {
+  background: linear-gradient(180deg, #b8d9ea 0%, #7fafd0 50%, #4f82b5 100%);
+  color: #fafdff;
+  fill: #fafdff;
+}
+
+.snowy {
+  background: linear-gradient(180deg, #f5fafc 0%, #dcebf2 50%, #b8d5e5 100%);
+  color: #6e9bb7;
+  fill: #6e9bb7;
+}
+
+.foggy {
+  background: linear-gradient(180deg, #DDE5EA 0%, #B9C8D2 50%, #8FA5B2 100%);
+  color: #6F8795;
+  fill: #6F8795;
+}
+
+.stormy {
+  background: linear-gradient(180deg, #596579 0%, #3E485C 50%, #252D3D 100%);
+  color: #FFD580;
+  fill: #FFD580;
+}
+
+.freezing {
+  background: linear-gradient(180deg, #E8F8FF 0%, #B9E4F5 50%, #7FBBD6 100%);
+  color: #4E91B5;
+  fill: #4E91B5;
+}

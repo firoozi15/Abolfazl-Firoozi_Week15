@@ -4,20 +4,36 @@
   font-weight: 500;
 }
 
+@font-face {
+  font-family: "Roboto";
+  src: url("./assets/fonts/Roboto.ttf");
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 400;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("./assets/fonts/Roboto.ttf");
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings: "wdth" 500;
+}
+
 :root {
-  font-family: "Vazirmatn";
+  font-family: "Roboto";
 }
 
 body {
   margin: auto;
   max-width: 1200px;
   min-height: 100vh;
-  padding: 10px;
 }
 
-*{
+* {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: "Vazirmatn";
+  font-family: "Roboto";
 }
