@@ -1,10 +1,15 @@
-function App() {
+import SearchBar from "./components/SearchBar";
+import WeatherCard from "./components/WeatherCard";
 
+import styles from "./App.module.css";
+
+function App() {
   return (
-    <>
-      <div></div>
-    </>
-  )
+    <div className={`${styles.container} ${styles.clearNight}`}>
+      <SearchBar />
+      <WeatherCard />
+    </div>
+  );
 }
 
-export default App
+export default App;
