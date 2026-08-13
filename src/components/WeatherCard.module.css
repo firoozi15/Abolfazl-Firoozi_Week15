@@ -1,0 +1,45 @@
+.weather_card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 55px;
+  width: 100%;
+  max-width: 768px;
+  height: calc(100vh - 2rem - 45px);
+}
+
+.icon {
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon svg {
+  width: 100%;
+}
+
+.temp {
+  font-size: 150px;
+}
+
+.more_info {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 2rem;
+}
+
+.info_box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 80px;
+  width: 200px;
+}
+
+.info_box .text {
+  font-size: 1.5rem;
+}

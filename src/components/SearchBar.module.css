@@ -1,14 +1,16 @@
-.search_Bar {
+.search_bar {
   display: flex;
   justify-content: space-between;
-  height: 20vh;
+  height: 45px;
+  width: 100%;
+  max-width: 768px;
 }
 
 .search_input {
   font-size: 35px;
   outline: none;
   border: none;
-  width: calc(100% - 50px);
+  width: calc(100% - 45px);
   color: inherit;
   background: none;
   font-weight: 400;
