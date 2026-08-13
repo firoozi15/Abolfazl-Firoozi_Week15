@@ -3,10 +3,13 @@ import WeatherCard from "./components/WeatherCard";
 
 import styles from "./App.module.css";
 
+import { useState } from "react";
+
 function App() {
+  const [citySearch, setCitySearch] = useState("");
   return (
     <div className={`${styles.container} ${styles.clearNight}`}>
-      <SearchBar />
+      <SearchBar setCitySearch={setCitySearch} citySearch={citySearch} />
       <WeatherCard />
     </div>
   );
