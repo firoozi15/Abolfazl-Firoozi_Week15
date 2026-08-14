@@ -1,10 +1,10 @@
 :root {
-  --temp-clearNight: #f2ebf7;
-  --temp-clearDay: #fff4e7;
-  --temp-cloudy: #f3f7fa;
-  --temp-foggy: #eef3f5;
-  --temp-rainy: #eaf5ff;
-  --temp-snowy: #f7fcff;
-  --temp-stormy: #e8eaf2;
-  --temp-freezing: #f1fbff;
+  --temp-ClearNight: #f2ebf7;
+  --temp-ClearDay: #fff4e7;
+  --temp-Cloudy: #f3f7fa;
+  --temp-Foggy: #eef3f5;
+  --temp-Rainy: #eaf5ff;
+  --temp-Snowy: #f7fcff;
+  --temp-Stormy: #e8eaf2;
+  --temp-Freezing: #f1fbff;
 }

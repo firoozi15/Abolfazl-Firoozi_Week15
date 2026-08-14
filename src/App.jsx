@@ -8,6 +8,11 @@ import { useEffect, useState } from "react";
 function App() {
   const [citySearch, setCitySearch] = useState("");
   const [citySearchList, setCitySearchList] = useState([]);
+  const [searchWeather, setSearchWeather] = useState([]);
+  const [weather, setWeather] = useState({});
+  const [weatherTheme, setWeatherTheme] = useState("ClearDay");
+  const [loadingHeader, setLoadingHeader] = useState(false);
+  const [loadingWeather, setLoadingWeather] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     const fetchCity = async () => {
@@ -19,11 +24,11 @@ function App() {
             { signal: controller.signal },
           ));
         const json = citySearch && (await res.json());
-        const filterCity = json.results && json.results.filter((city => city.name.startsWith(citySearch)))
-        console.log(filterCity)
-        if (filterCity)
-        setCitySearchList(filterCity);
-
+        const filterCity =
+          json.results &&
+          json.results.filter((city) => city.name.startsWith(citySearch));
+        if (filterCity) setCitySearchList(filterCity);
+        setLoadingHeader(false);
       } catch (error) {
         if (error.name !== "AbortError") console.log(error);
       }
@@ -33,15 +38,47 @@ function App() {
       controller.abort();
     };
   }, [citySearch]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const fetchWeather = async () => {
+      try {
+        const res =
+          searchWeather.length &&
+          (await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${searchWeather[0]}&longitude=${searchWeather[1]}&current=temperature_2m,is_day,weather_code,relative_humidity_2m,wind_speed_10m&timezone=auto`,
+            { signal: controller.signal },
+          ));
+        const json = searchWeather.length && (await res.json());
+        setLoadingWeather(false);
+        setWeather(json.current);
+      } catch (error) {
+        if (error.name !== "AbortError") console.log(error);
+      }
+    };
+    fetchWeather();
+    return () => {
+      controller.abort();
+    };
+  }, [searchWeather]);
   return (
-    <div className={`${styles.container} ${styles.clearNight}`}>
+    <div className={`${styles.container} ${styles[weatherTheme]}`}>
       <SearchBar
         setCitySearch={setCitySearch}
         citySearch={citySearch}
         citySearchList={citySearchList}
         setCitySearchList={setCitySearchList}
+        setSearchWeather={setSearchWeather}
+        setLoadingWeather={setLoadingWeather}
+        loadingHeader={loadingHeader}
+        setLoadingHeader={setLoadingHeader}
       />
-      <WeatherCard />
+      <WeatherCard
+        weather={weather}
+        weatherTheme={weatherTheme}
+        setWeatherTheme={setWeatherTheme}
+        loadingWeather={loadingWeather}
+      />
     </div>
   );
 }

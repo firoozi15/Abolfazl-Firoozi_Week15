@@ -16,6 +16,11 @@
   font-weight: 400;
   margin-right: 5px;
   z-index: 1;
+  text-align: left;
+}
+
+.search_input:placeholder-shown {
+  text-align: center;
 }
 
 ::placeholder {
@@ -58,6 +63,13 @@
   border-radius: 5px;
 }
 
+.suggest_box .loading {
+  width: 100%;
+  height: 50px;
+  margin: 5px;
+  animation: rotate 1s linear infinite;
+}
+
 .suggest_item {
   background: none;
   color: #ffffff;
@@ -66,4 +78,13 @@
   font-size: 0.9rem;
   padding: 1rem;
   cursor: pointer;
+}
+
+@keyframes rotate {
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(360deg);
+  }
 }
