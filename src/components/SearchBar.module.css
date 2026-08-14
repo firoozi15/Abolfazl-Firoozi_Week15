@@ -23,14 +23,14 @@
   opacity: 0.5;
 }
 
-.suggest_text{
+.suggest_text {
   position: absolute;
   top: 18px;
   font-size: 35px;
   opacity: 0.5;
 }
 
-.search_button {
+.close_button {
   width: 45px;
   height: 45px;
   background: none;
@@ -40,8 +40,8 @@
   cursor: pointer;
 }
 
-.search_button svg {
-  width: 100%;
+.close_button svg {
+  width: 50%;
   height: 100%;
   fill: inherit;
 }
@@ -59,6 +59,11 @@
 }
 
 .suggest_item {
+  background: none;
+  color: #ffffff;
+  border: none;
+  text-align: left;
+  font-size: 0.9rem;
   padding: 1rem;
   cursor: pointer;
 }
