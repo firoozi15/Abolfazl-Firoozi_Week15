@@ -9,19 +9,23 @@ function SearchBar({
   setLoadingHeader,
   setLoadingWeather,
   loadingHeader,
+  setSelectedCity,
+  selectedCity,
 }) {
   const searchHandler = (e) => {
     setLoadingHeader(true);
     clearSerch();
-    if (e.target.value.trim()) setCitySearch(e.target.value.trim());
-    else clearSerch();
+    if (e.target.value.trim()) {
+      setCitySearch(e.target.value);
+    } else {
+      setLoadingHeader(false);
+    }
   };
-
   const setCityHandler = (latitude, longitude, name) => {
     setLoadingWeather(true);
     setSearchWeather([latitude, longitude]);
+    setSelectedCity(name);
     clearSerch();
-    setCitySearch(name);
   };
 
   const clearSerch = () => {
@@ -38,7 +42,7 @@ function SearchBar({
           onChange={(e) => searchHandler(e)}
           className={styles.search_input}
           type="text"
-          placeholder="Enter City"
+          placeholder={selectedCity}
           value={citySearch}
         />
         {citySearch && (

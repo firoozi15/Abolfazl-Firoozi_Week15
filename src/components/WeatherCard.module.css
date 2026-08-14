@@ -21,7 +21,7 @@
 }
 
 .temp {
-  font-size: 150px;
+  font-size: clamp(6rem, 20vw, 150px);
 }
 
 .more_info {

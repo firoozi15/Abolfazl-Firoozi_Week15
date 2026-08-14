@@ -10,11 +10,10 @@
   font-size: 35px;
   outline: none;
   border: none;
-  width: calc(100% - 45px);
+  width: 100%;
   color: inherit;
   background: none;
   font-weight: 400;
-  margin-right: 5px;
   z-index: 1;
   text-align: left;
 }

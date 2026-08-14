@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 
 function App() {
   const [citySearch, setCitySearch] = useState("");
+  const [selectedCity, setSelectedCity] = useState("Enter City");
   const [citySearchList, setCitySearchList] = useState([]);
   const [searchWeather, setSearchWeather] = useState([]);
   const [weather, setWeather] = useState({});
@@ -77,6 +78,8 @@ function App() {
         setLoadingWeather={setLoadingWeather}
         loadingHeader={loadingHeader}
         setLoadingHeader={setLoadingHeader}
+        setSelectedCity={setSelectedCity}
+        selectedCity={selectedCity}
       />
       <WeatherCard
         weather={weather}
