@@ -10,18 +10,31 @@
   font-size: 35px;
   outline: none;
   border: none;
-  width: calc(100% - 45px);
+  width: 100%;
   color: inherit;
   background: none;
   font-weight: 400;
-  margin-right: 5px;
+  z-index: 1;
+  text-align: left;
+}
+
+.search_input:placeholder-shown {
+  text-align: center;
 }
 
 ::placeholder {
   color: inherit;
+  opacity: 0.5;
 }
 
-.search_button {
+.suggest_text {
+  position: absolute;
+  top: 18px;
+  font-size: 35px;
+  opacity: 0.5;
+}
+
+.close_button {
   width: 45px;
   height: 45px;
   background: none;
@@ -31,8 +44,46 @@
   cursor: pointer;
 }
 
-.search_button svg {
-  width: 100%;
+.close_button svg {
+  width: 50%;
   height: 100%;
   fill: inherit;
+}
+
+.suggest_box {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 2rem - 50px);
+  max-width: 768px;
+  background-color: #444444;
+  color: #ffffff;
+  position: absolute;
+  top: 70px;
+  border-radius: 5px;
+}
+
+.suggest_box .loading {
+  width: 100%;
+  height: 50px;
+  margin: 5px;
+  animation: rotate 1s linear infinite;
+}
+
+.suggest_item {
+  background: none;
+  color: #ffffff;
+  border: none;
+  text-align: left;
+  font-size: 0.9rem;
+  padding: 1rem;
+  cursor: pointer;
+}
+
+@keyframes rotate {
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(360deg);
+  }
 }

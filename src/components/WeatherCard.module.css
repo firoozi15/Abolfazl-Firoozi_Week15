@@ -21,7 +21,7 @@
 }
 
 .temp {
-  font-size: 150px;
+  font-size: clamp(6rem, 20vw, 150px);
 }
 
 .more_info {
@@ -41,5 +41,20 @@
 }
 
 .info_box .text {
-  font-size: 1.5rem;
+  font-size: 1rem;
+}
+
+.loading{
+  width: 45%;
+  height: 100%;
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(360deg);
+  }
 }
