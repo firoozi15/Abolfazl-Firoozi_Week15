@@ -1,3 +1,5 @@
+import { weatherCode } from "./utils/weatherCode";
+
 import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 
@@ -50,8 +52,11 @@ function App() {
             { signal: controller.signal },
           ));
         const json = searchWeather.length && (await res.json());
-        setLoadingWeather(false);
+        if (json.current) {
+          setWeatherTheme(weatherCode(json.current));
+        }
         setWeather(json.current);
+        setLoadingWeather(false);
       } catch (error) {
         if (error.name !== "AbortError") console.log(error);
       }
@@ -76,7 +81,6 @@ function App() {
       <WeatherCard
         weather={weather}
         weatherTheme={weatherTheme}
-        setWeatherTheme={setWeatherTheme}
         loadingWeather={loadingWeather}
       />
     </div>

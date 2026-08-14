@@ -1,60 +1,15 @@
 import styles from "./WeatherCard.module.css";
 import WeatherIcon from "./WeatherIcon";
 
-function WeatherCard({ weather, weatherTheme, setWeatherTheme, loadingWeather }) {
-  if (weather) {
-    if (weather.weather_code === 0) {
-      if (weather.is_day === 1) setWeatherTheme("ClearDay");
-      if (weather.is_day === 0) setWeatherTheme("ClearNight");
-    } else {
-      if (
-        weather.weather_code === 1 ||
-        weather.weather_code === 2 ||
-        weather.weather_code === 3
-      )
-        setWeatherTheme("Cloudy");
-      else if (weather.weather_code === 45 || weather.weather_code === 48)
-        setWeatherTheme("Foggy");
-      else if (
-        weather.weather_code === 51 ||
-        weather.weather_code === 53 ||
-        weather.weather_code === 55 ||
-        weather.weather_code === 61 ||
-        weather.weather_code === 63 ||
-        weather.weather_code === 65 ||
-        weather.weather_code === 80 ||
-        weather.weather_code === 81 ||
-        weather.weather_code === 82
-      )
-        setWeatherTheme("Rainy");
-      else if (
-        weather.weather_code === 71 ||
-        weather.weather_code === 73 ||
-        weather.weather_code === 75 ||
-        weather.weather_code === 77 ||
-        weather.weather_code === 85 ||
-        weather.weather_code === 86
-      )
-        setWeatherTheme("Snowy");
-      else if (
-        weather.weather_code === 95 ||
-        weather.weather_code === 96 ||
-        weather.weather_code === 99
-      )
-        setWeatherTheme("Stormy");
-      else if (
-        weather.weather_code === 56 ||
-        weather.weather_code === 57 ||
-        weather.weather_code === 66 ||
-        weather.weather_code === 67
-      )
-        setWeatherTheme("Freezing");
-    }
-  }
+function WeatherCard({ weather, weatherTheme, loadingWeather }) {
   return (
     <>
       {loadingWeather && (
-        <svg className={styles.loading} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+        <svg
+          className={styles.loading}
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+        >
           <path d="M15 3L15 8L17 8L17 3 Z M 7.5 6.09375L6.09375 7.5L9.625 11.0625L11.0625 9.625 Z M 24.5 6.09375L20.9375 9.625L22.375 11.0625L25.90625 7.5 Z M 16 9C12.144531 9 9 12.144531 9 16C9 19.855469 12.144531 23 16 23C19.855469 23 23 19.855469 23 16C23 12.144531 19.855469 9 16 9 Z M 16 11C18.773438 11 21 13.226563 21 16C21 18.773438 18.773438 21 16 21C13.226563 21 11 18.773438 11 16C11 13.226563 13.226563 11 16 11 Z M 3 15L3 17L8 17L8 15 Z M 24 15L24 17L29 17L29 15 Z M 9.625 20.9375L6.09375 24.5L7.5 25.90625L11.0625 22.375 Z M 22.375 20.9375L20.9375 22.375L24.5 25.90625L25.90625 24.5 Z M 15 24L15 29L17 29L17 24Z" />
         </svg>
       )}
