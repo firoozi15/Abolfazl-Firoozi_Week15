@@ -4,13 +4,13 @@ function SearchBar({
   setCitySearch,
   citySearch,
   citySearchList,
-  setCitySearchList,
   setSearchWeather,
   setLoadingHeader,
   setLoadingWeather,
   loadingHeader,
   setSelectedCity,
   selectedCity,
+  clearSerch,
 }) {
   const searchHandler = (e) => {
     setLoadingHeader(true);
@@ -28,10 +28,6 @@ function SearchBar({
     clearSerch();
   };
 
-  const clearSerch = () => {
-    setCitySearch("");
-    setCitySearchList([]);
-  };
   return (
     <>
       <div className={styles.search_bar}>

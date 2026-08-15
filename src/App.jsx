@@ -1,4 +1,5 @@
 import { weatherCode } from "./utils/weatherCode";
+import { checkError } from "./utils/errorHandle";
 
 import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
@@ -6,8 +7,10 @@ import WeatherCard from "./components/WeatherCard";
 import styles from "./App.module.css";
 
 import { useEffect, useState } from "react";
+import ErrorMessage from "./components/ErrorMessage";
 
 function App() {
+  const [error, setError] = useState("");
   const [citySearch, setCitySearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("Enter City");
   const [citySearchList, setCitySearchList] = useState([]);
@@ -26,14 +29,19 @@ function App() {
             `https://geocoding-api.open-meteo.com/v1/search?name=${citySearch}&count=4&language=en&format=json`,
             { signal: controller.signal },
           ));
+        if (citySearch && !res.ok) {
+          throw new Error("Server Error");
+        }
         const json = citySearch && (await res.json());
         const filterCity =
           json.results &&
           json.results.filter((city) => city.name.startsWith(citySearch));
         if (filterCity) setCitySearchList(filterCity);
-        setLoadingHeader(false);
       } catch (error) {
-        if (error.name !== "AbortError") console.log(error);
+        setError(checkError(error));
+        setCitySearchList([]);
+      } finally {
+        setLoadingHeader(false);
       }
     };
     fetchCity();
@@ -52,14 +60,19 @@ function App() {
             `https://api.open-meteo.com/v1/forecast?latitude=${searchWeather[0]}&longitude=${searchWeather[1]}&current=temperature_2m,is_day,weather_code,relative_humidity_2m,wind_speed_10m&timezone=auto`,
             { signal: controller.signal },
           ));
+        if (searchWeather.length && !res.ok) {
+          throw new Error("Server Error");
+        }
         const json = searchWeather.length && (await res.json());
         if (json.current) {
           setWeatherTheme(weatherCode(json.current));
         }
         setWeather(json.current);
-        setLoadingWeather(false);
       } catch (error) {
-        if (error.name !== "AbortError") console.log(error);
+        setError(checkError(error));
+        setCitySearchList([]);
+      } finally {
+        setLoadingWeather(false);
       }
     };
     fetchWeather();
@@ -67,6 +80,12 @@ function App() {
       controller.abort();
     };
   }, [searchWeather]);
+
+  const clearSerch = () => {
+    setCitySearch("");
+    setCitySearchList([]);
+  };
+
   return (
     <div className={`${styles.container} ${styles[weatherTheme]}`}>
       <SearchBar
@@ -80,7 +99,9 @@ function App() {
         setLoadingHeader={setLoadingHeader}
         setSelectedCity={setSelectedCity}
         selectedCity={selectedCity}
+        clearSerch={clearSerch}
       />
+      <ErrorMessage error={error} />
       <WeatherCard
         weather={weather}
         weatherTheme={weatherTheme}
