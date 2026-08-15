@@ -23,6 +23,7 @@ function App() {
     const controller = new AbortController();
     const fetchCity = async () => {
       try {
+        setError("");
         const res =
           citySearch &&
           (await fetch(
@@ -54,6 +55,7 @@ function App() {
     const controller = new AbortController();
     const fetchWeather = async () => {
       try {
+        setError("");
         const res =
           searchWeather.length &&
           (await fetch(
